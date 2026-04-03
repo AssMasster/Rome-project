@@ -2,7 +2,9 @@ import {
     Button, Card, CardMedia, Container, Typography, Box,
     Dialog, DialogTitle, DialogContent, DialogActions,
     TextField, Select, MenuItem, Snackbar, Alert,
-    IconButton
+    IconButton,
+    FormControl,
+    InputLabel
 } from "@mui/material";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
@@ -16,6 +18,7 @@ interface Battle {
     years: string;
     description: string;
     participants: Array<Person>;
+    image?: string;
 }
 
 interface Person {
@@ -118,7 +121,7 @@ const PersonDetails = () => {
                                 {battles.map((b: Battle) => (
                                     <li key={b.id}>
                                         <Link
-                                            to={`/battles/${b.id}`}
+                                            to={`/battle/${b.id}`}
                                             style={{ textDecoration: 'none', color: 'inherit' }}
                                         >
                                             {b.name}
@@ -158,14 +161,19 @@ const PersonDetails = () => {
                             onChange={(e) => setFormData({ ...formData, years: e.target.value })}
                             fullWidth
                         />
-                        <Select
-                            value={formData.politicalSide}
-                            onChange={(e) => setFormData({ ...formData, politicalSide: e.target.value })}
-                            fullWidth
-                        >
-                            <MenuItem value="популяры">Популяры</MenuItem>
-                            <MenuItem value="оптиматы">Оптиматы</MenuItem>
-                        </Select>
+                        <FormControl fullWidth margin="normal">
+                            <InputLabel id="political-side-label">Политическая сторона</InputLabel>
+                            <Select
+                                labelId="political-side-label"
+                                id="political-side-select"
+                                value={formData.politicalSide}
+                                onChange={(e) => setFormData({ ...formData, politicalSide: e.target.value })}
+                                label="Политическая сторона"
+                            >
+                                <MenuItem value="популяры">Популяры</MenuItem>
+                                <MenuItem value="оптиматы">Оптиматы</MenuItem>
+                            </Select>
+                        </FormControl>
                         <TextField
                             label="Описание"
                             value={formData.description}

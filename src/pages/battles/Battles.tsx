@@ -1,4 +1,4 @@
-import { Box, Card, CardContent, CardMedia, Typography } from '@mui/material';
+import { Box, Button, Card, CardContent, CardMedia, Typography } from '@mui/material';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import Pharsalus from '../../assets/Pharsalus.png';
 import type { Person } from '../AnotherPersons';
@@ -58,12 +58,12 @@ const Battles = () => {
                                 Произошла в {battle.years}
                             </Typography>
                             <Typography variant="body2" gutterBottom fontWeight="bold">
-                                Участники: <Box component='span' sx={{display: "inline"}}>
+                                Участники: <Box component='span' sx={{ display: "inline" }}>
                                     {battle.participants.map((person, idx) => {
                                         return (
                                             <span key={person.id}>
                                                 <Link to={`/person/${person.id}`} style={{ textDecoration: "none", color: "inherit", margin: '0 4px' }}>
-                                                {person.name}
+                                                    {person.name}
                                                 </Link>
                                                 {idx < battle.participants.length - 1 && ', '}
                                             </span>
@@ -71,10 +71,31 @@ const Battles = () => {
                                     })}
                                 </Box>
                             </Typography>
-
-                            <Typography variant="body2" color="text.secondary">
+                            <Typography variant="body2" color="text.secondary" sx={{
+                                display: '-webkit-box',
+                                WebkitLineClamp: 5,
+                                WebkitBoxOrient: 'vertical',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis'
+                            }} >
                                 {battle.description}
                             </Typography>
+
+                            <Link to={`/battle/${battle.id}`}>
+                                <Button
+                                    variant="contained"
+                                    size="small"
+                                    sx={{
+                                        mt: 2,
+                                        borderRadius: 20,
+                                        textTransform: 'none',
+                                        transition: 'all 0.2s',
+                                        '&:hover': { transform: 'translateY(-2px)' }
+                                    }}
+                                >
+                                    Подробнее
+                                </Button>
+                            </Link>
                         </CardContent>
                     </Card>
                 ))}

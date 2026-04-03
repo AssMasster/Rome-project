@@ -11,6 +11,7 @@ import { Battles } from "./pages/battles/Battles"
 import { SecondTriumvirate } from "./pages/secondTriumvirate/SecondTriumvirate"
 import { SecondTriumvirateCarousel } from "./pages/secondTriumvirate/SecondTriumvirateCarousel"
 import { PersonDetails } from "./pages/PersonDetails"
+import { BattleDetails } from "./pages/battles/BattleDetails"
 
 function App() {
   return (
@@ -37,7 +38,7 @@ function App() {
         <Route path="/Battles" element={<Battles />} />
         <Route path="/battle/:id" element={
           <Suspense fallback={<CircularProgress />}>
-            {/* <BattleDetails /> */}
+            <BattleDetails />
           </Suspense>
         } />
       </Route>
