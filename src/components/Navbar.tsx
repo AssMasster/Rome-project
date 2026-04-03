@@ -8,7 +8,7 @@ const Navbar = () => {
             <Container maxWidth='lg'>
                 <Toolbar disableGutters>
                     <Box sx={{ flex: 1 }}>
-                        <img src={spqr} alt='logo spqr' width={36} height={36} />
+                        {/* <img src={spqr} alt='logo spqr' width={36} height={36} /> */}
                     </Box>
                     <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                         <Button component={RouterLink}
