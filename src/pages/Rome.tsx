@@ -2,11 +2,15 @@ import { Box, Card, Container, Stack, Typography } from "@mui/material";
 import { AnotherPersons } from "./AnotherPersons";
 import Caesar from '../assets/GaiusJuliusCaesar.jpg';
 import ColUpShift from '../assets/Decorations/ColUpShift.png'
-import ColUpCrack from '../assets/Decorations/ColUpCrack.png'
-import ColDownCrack from '../assets/Decorations/ColDownCrack.png'
 import ColDownShift from '../assets/Decorations/ColDownShift.png'
 import { HistorySummary } from "../components/HistorySummary";
+// import ColUpCrack from '../assets/Decorations/ColUpCrack.png'
+// import ColDownCrack from '../assets/Decorations/ColDownCrack.png'\
 
+interface Event {
+    year: string,
+    title: string,
+}
 const Rome = () => {
     const events = [
         { year: '146 до н.э.', title: 'Разрушение Карфагена (конец Третьей Пунической войны)' },
@@ -52,23 +56,30 @@ const Rome = () => {
             </Box>
 
             {/* Блок с краткой историей */}
-            <Box sx={{ position: 'absolute', left: '40px', top: '112vh', bottom: 0, width: 200, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
-                <img src={ColUpShift} alt="" />
-                <img src={ColDownShift} alt="" />
+            <Box sx={{ display: 'flex', alignItems: 'stretch', gap: 2, mt: { xs: 4, md: 8 }, px: 6 }}>
+                <Box sx={{ width: { xs: 0, md: 150 }, display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <img src={ColUpShift} alt="" style={{ width: '100%', height: 'auto' }} />
+                    <img src={ColDownShift} alt="" style={{ width: '100%', height: 'auto' }} />
+                </Box>
+                <Box sx={{ flex: 1 }}>
+                    <Container maxWidth="lg" sx={{ px: { xs: 2, md: 0 } }}>
+                        <Typography variant="h2" gutterBottom>Исторический контекст</Typography>
+                        <HistorySummary />
+                    </Container>
+                </Box>
+                <Box sx={{ width: { xs: 0, md: 150 }, display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <img src={ColUpShift} alt="" style={{ width: '100%', height: 'auto' }} />
+                    <img src={ColDownShift} alt="" style={{ width: '100%', height: 'auto' }} />
+                </Box>
             </Box>
 
-            <Container maxWidth="lg" sx={{ py: 6 }}>
-
-                <Typography variant="h2" gutterBottom>Исторический контекст</Typography>
-                <HistorySummary />  
-            </Container>
 
 
             {/* Временная шкала событий */}
             <Container maxWidth="lg" sx={{ py: 6 }}>
                 <Typography variant="h2" gutterBottom>Ключевые события</Typography>
                 <Stack direction="row" spacing={2} sx={{ overflowX: 'auto', pb: 2 }}>
-                    {events.map((event) => (
+                    {events.map((event: Event) => (
                         <Card key={event.year} sx={{ minWidth: 220, p: 2, flexShrink: 0 }}>
                             <Typography variant="h6" gutterBottom>{event.year}</Typography>
                             <Typography variant="body2">{event.title}</Typography>
@@ -76,10 +87,6 @@ const Rome = () => {
                     ))}
                 </Stack>
             </Container>
-            <Box sx={{ position: 'absolute', right: '40px', top: '112vh', bottom: 0, width: 200, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
-                <img src={ColUpShift} alt="" />
-                <img src={ColDownShift} alt="" />
-            </Box>
 
             {/* Галерея личностей (уже существующий компонент) */}
             <Box sx={{ py: 6 }}>
