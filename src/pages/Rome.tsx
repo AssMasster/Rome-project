@@ -1,5 +1,5 @@
 import { Box, Card, Container, Stack, Typography } from "@mui/material";
-import { AnotherPersons } from "./AnotherPersons";
+import { AnotherPersons } from "./persons/AnotherPersons";
 import Caesar from '../assets/GaiusJuliusCaesar.jpg';
 import ColUpShift from '../assets/Decorations/ColUpShift.png'
 import ColDownShift from '../assets/Decorations/ColDownShift.png'

@@ -1,7 +1,7 @@
 import { Box, Button, Card, CardContent, CardMedia, Typography } from '@mui/material';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import Pharsalus from '../../assets/Pharsalus.png';
-import type { Person } from '../AnotherPersons';
+import type { Person } from '../persons/AnotherPersons';
 import { Link } from 'react-router';
 
 interface Battle {
