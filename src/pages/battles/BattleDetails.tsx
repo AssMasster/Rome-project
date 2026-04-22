@@ -10,41 +10,21 @@ import {
     Stack,
     Chip
 } from "@mui/material";
-import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
 import Caesar from '../../assets/GaiusJuliusCaesar.jpg';
 import { useEffect, useState } from "react";
 import { Close } from "@mui/icons-material";
 
-interface Battle {
-    id: number;
-    name: string;
-    years: string;
-    description: string;
-    participants: Array<Person>;
-    image?: string;
-}
-
-interface Person {
-    id: number;
-    name: string;
-    years: string;
-    politicalSide: string;
-    description: string;
-    image?: string;
-}
+import type { Battle } from '../../types/BattleType';
+import type { Person } from '../../types/PersonType';
+import { useBattleById } from '../../hooks/useBattleById';
+import { usePersons } from '../../hooks/usePersons';
 
 const BattleDetails = () => {
     const { id } = useParams<{ id: string }>();
-    const { data: battle } = useSuspenseQuery({
-        queryKey: ['battle', id],
-        queryFn: () => fetch(`http://localhost:3001/battles/${id}`).then(res => res.json())
-    });
-    const { data: allpersons } = useSuspenseQuery({
-        queryKey: ['persons'],
-        queryFn: () => fetch(`http://localhost:3001/persons`).then(res => res.json())
-    });
-
+    const { data: battle } = useBattleById(Number(id));
+    const { data: allpersons } = usePersons();
 
     const [open, setOpen] = useState(false);
     const [formData, setFormData] = useState<Battle>(battle);
@@ -53,7 +33,7 @@ const BattleDetails = () => {
     const queryClient = useQueryClient();
     const theme = useTheme()
 
-    // Синхронизация формы с актуальными данными персонажа
+    // Синхронизация формы с актуальными данными битвы
     useEffect(() => {
         setFormData(battle);
     }, [battle]);
@@ -62,15 +42,9 @@ const BattleDetails = () => {
         setIsSaving(true);
         setErrorMessage(null);
         try {
-            const response = await fetch(`http://localhost:3001/battles/${id}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
-            });
-            if (!response.ok) throw new Error('Ошибка сохранения');
             // Успех: обновляем кэш и закрываем диалог
             await queryClient.invalidateQueries({ queryKey: ['battle', id] });
-            await queryClient.invalidateQueries({ queryKey: ['battles'] }); // если список тоже нужен
+            await queryClient.invalidateQueries({ queryKey: ['battles'] });
             setOpen(false);
         } catch (error: any) {
             setErrorMessage(error.message || 'Не удалось сохранить данные');
@@ -85,22 +59,22 @@ const BattleDetails = () => {
 
     return (
         <Box>
-<Box sx={{
-  width: '100%',
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  position: 'sticky',
-  top: 0,
-  backgroundColor: theme.palette.background.default,
-  zIndex: 1,
-  p: 2,
-  boxSizing: 'border-box'
-}}>
-  <Button component={Link} to="/Battles">← Назад к списку</Button>
-  <Typography variant="h3">{battle.name}</Typography>
-  <Button variant="outlined" onClick={() => setOpen(true)}>Редактировать</Button>
-</Box>
+            <Box sx={{
+                width: '100%',
+                display: 'flex',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                position: 'sticky',
+                top: 0,
+                backgroundColor: theme.palette.background.default,
+                zIndex: 1,
+                p: 2,
+                boxSizing: 'border-box'
+            }}>
+                <Button component={Link} to="/Battles">← Назад к списку</Button>
+                <Typography variant="h3">{battle.name}</Typography>
+                <Button variant="outlined" onClick={() => setOpen(true)}>Редактировать</Button>
+            </Box>
 
             <Container maxWidth="lg" sx={{ py: 4 }}>
                 <Box sx={{ display: 'block', flexWrap: 'wrap', gap: 4 }}>

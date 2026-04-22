@@ -1,22 +1,12 @@
 import { Box, Button, Card, CardContent, CardMedia, Typography } from '@mui/material';
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
 import Caesar from '../assets/GaiusJuliusCaesar.jpg'
 
-export interface Person {
-    id: number;
-    name: string;
-    years: string;
-    politicalSide: string;
-    description: string;
-    image?: string;
-}
+import type { Person } from '../../types/index';
+import { usePersons } from '../../hooks/usePersons';
 
 const AnotherPersons = () => {
-    const { data } = useSuspenseQuery({
-        queryKey: ['persons'],
-        queryFn: () => fetch('http://localhost:3001/persons').then(res => res.json())
-    });
+    const { data } = usePersons();
 
     return (
         <Box sx={{ px: { xs: 2, md: 4 }, py: 4 }}>

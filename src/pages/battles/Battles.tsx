@@ -1,22 +1,12 @@
 import { Box, Button, Card, CardContent, CardMedia, Typography } from '@mui/material';
-import { useSuspenseQuery } from '@tanstack/react-query';
-import Pharsalus from '../../assets/Pharsalus.png';
-import type { Person } from '../persons/AnotherPersons';
 import { Link } from 'react-router';
+import Pharsalus from '../../assets/Pharsalus.png';
 
-interface Battle {
-    id: number;
-    name: string;
-    years: string;
-    description: string;
-    participants: Array<Person>;
-}
+import type { Battle } from '../../types/index';
+import { useBattles } from '../../hooks/useBattles';
 
 const Battles = () => {
-    const { data } = useSuspenseQuery({
-        queryKey: ['battles'],
-        queryFn: () => fetch('http://localhost:3001/battles').then(res => res.json())
-    });
+    const { data } = useBattles();
 
     return (
         <Box sx={{ px: { xs: 2, md: 4 }, py: 4 }}>

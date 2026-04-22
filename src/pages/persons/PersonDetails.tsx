@@ -6,40 +6,21 @@ import {
     FormControl,
     InputLabel
 } from "@mui/material";
-import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
 import Caesar from '../assets/GaiusJuliusCaesar.jpg';
 import { useEffect, useState } from "react";
 import { Close } from "@mui/icons-material";
 
-interface Battle {
-    id: number;
-    name: string;
-    years: string;
-    description: string;
-    participants: Array<Person>;
-    image?: string;
-}
-
-interface Person {
-    id: number;
-    name: string;
-    years: string;
-    politicalSide: string;
-    description: string;
-    image?: string;
-}
+import type { Person } from '../../types/index';
+import type { Battle } from '../../types/index';
+import { usePersonById } from '../../hooks/usePersonById';
+import { useBattles } from '../../hooks/useBattles';
 
 const PersonDetails = () => {
     const { id } = useParams<{ id: string }>();
-    const { data: person } = useSuspenseQuery({
-        queryKey: ['person', id],
-        queryFn: () => fetch(`http://localhost:3001/persons/${id}`).then(res => res.json())
-    });
-    const { data: allBattles } = useSuspenseQuery({
-        queryKey: ['battles'],
-        queryFn: () => fetch(`http://localhost:3001/battles`).then(res => res.json())
-    });
+    const { data: person } = usePersonById(Number(id));
+    const { data: allBattles } = useBattles();
 
     const battles = allBattles.filter((battle: Battle) =>
         battle.participants.some((p) => p.id === person.id)
@@ -60,15 +41,8 @@ const PersonDetails = () => {
         setIsSaving(true);
         setErrorMessage(null);
         try {
-            const response = await fetch(`http://localhost:3001/persons/${id}`, {
-                method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
-            });
-            if (!response.ok) throw new Error('Ошибка сохранения');
-            // Успех: обновляем кэш и закрываем диалог
             await queryClient.invalidateQueries({ queryKey: ['person', id] });
-            await queryClient.invalidateQueries({ queryKey: ['persons'] }); // если список тоже нужен
+            await queryClient.invalidateQueries({ queryKey: ['persons'] });
             setOpen(false);
         } catch (error: any) {
             setErrorMessage(error.message || 'Не удалось сохранить данные');
