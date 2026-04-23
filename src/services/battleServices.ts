@@ -32,7 +32,7 @@ export const createBattle = async (battle: Omit<Battle, 'id'>): Promise<Battle> 
 // Обновить битву
 export const updateBattle = async (id: number, battle: Partial<Battle>): Promise<Battle> => {
   const res = await fetch(`${API_URL}/battles/${id}`, {
-    method: 'PUT',
+    method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(battle),
   });

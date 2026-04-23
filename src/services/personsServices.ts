@@ -32,7 +32,7 @@ export const createPerson = async (person: Omit<Person, 'id'>): Promise<Person> 
 // Обновить персону
 export const updatePerson = async (id: number, person: Partial<Person>): Promise<Person> => {
   const res = await fetch(`${API_URL}/persons/${id}`, {
-    method: 'PUT',
+    method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(person),
   });
