@@ -20,7 +20,7 @@ import type { Battle } from '../../types/BattleType';
 import type { Person } from '../../types/PersonType';
 import { useBattleById } from '../../hooks/useBattleById';
 import { usePersons } from '../../hooks/usePersons';
-import { updateBattle } from "../../services/battleServices";
+import { useUpdateBattle } from "../../hooks/useUpdateBattle";
 
 const BattleDetails = () => {
     const { id } = useParams<{ id: string }>();
@@ -31,7 +31,6 @@ const BattleDetails = () => {
     const [formData, setFormData] = useState<Battle>(battle);
     const [isSaving, setIsSaving] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const queryClient = useQueryClient();
     const theme = useTheme()
 
     // Синхронизация формы с актуальными данными битвы
@@ -39,22 +38,14 @@ const BattleDetails = () => {
         setFormData(battle);
     }, [battle]);
 
+    const {mutate: updateBattle, isPending} = useUpdateBattle()
     const handleSave = async () => {
-        setIsSaving(true);
         setErrorMessage(null);
         try {
-            const updatedBattle = await updateBattle(Number(id), formData)
-            await queryClient.setQueryData(['battle', Number(id)], updatedBattle)
-            await queryClient.setQueryData(['battles'], (old: Battle[] | undefined) => {
-                if (!old) return old
-                return old.map(p => p.id === Number(id) ? updatedBattle : p)
-            })
-
+            updateBattle(formData)
             setOpen(false)
         } catch (error: any) {
             setErrorMessage(error.message || 'Не удалось сохранить данные');
-        } finally {
-            setIsSaving(false);
         }
     };
 
@@ -182,9 +173,9 @@ const BattleDetails = () => {
                         </Box>
                     </DialogContent>
                     <DialogActions>
-                        <Button onClick={handleClose} disabled={isSaving}>Отмена</Button>
-                        <Button onClick={handleSave} variant="contained" disabled={isSaving}>
-                            {isSaving ? 'Сохранение...' : 'Сохранить'}
+                        <Button onClick={handleClose} disabled={isPending}>Отмена</Button>
+                        <Button onClick={handleSave} variant="contained" disabled={isPending}>
+                            {isPending ? 'Сохранение...' : 'Сохранить'}
                         </Button>
                     </DialogActions>
                 </Dialog>

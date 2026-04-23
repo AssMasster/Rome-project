@@ -17,6 +17,7 @@ import type { Battle } from '../../types/index';
 import { usePersonById } from '../../hooks/usePersonById';
 import { useBattles } from '../../hooks/useBattles';
 import { updatePerson } from "../../services/personsServices";
+import { useUpdatePerson } from "../../hooks/useUpdatePerson";
 
 const PersonDetails = () => {
     const { id } = useParams<{ id: string }>();
@@ -38,21 +39,14 @@ const PersonDetails = () => {
         setFormData(person);
     }, [person]);
 
+    const {mutate: updatePerson, isPending} = useUpdatePerson()
     const handleSave = async () => {
-        setIsSaving(true);
         setErrorMessage(null);
         try {
-            const updatedPerson = await updatePerson(Number(id), formData);
-            await queryClient.setQueryData(['person', Number(id)], updatedPerson)
-            await queryClient.setQueryData(['persons'], (old: Person[] | undefined) => {
-                if (!old) return old
-                return old.map(p => p.id === Number(id) ? updatedPerson : p)
-            })
+            updatePerson(formData)
             setOpen(false)
         } catch (error: any) {
             setErrorMessage(error.message || 'Не удалось сохранить данные');
-        } finally {
-            setIsSaving(false);
         }
     };
 
@@ -164,9 +158,9 @@ const PersonDetails = () => {
                     </Box>
                 </DialogContent>
                 <DialogActions>
-                    <Button onClick={handleClose} disabled={isSaving}>Отмена</Button>
-                    <Button onClick={handleSave} variant="contained" disabled={isSaving}>
-                        {isSaving ? 'Сохранение...' : 'Сохранить'}
+                    <Button onClick={handleClose} disabled={isPending}>Отмена</Button>
+                    <Button onClick={handleSave} variant="contained" disabled={isPending}>
+                        {isPending ? 'Сохранение...' : 'Сохранить'}
                     </Button>
                 </DialogActions>
             </Dialog>
