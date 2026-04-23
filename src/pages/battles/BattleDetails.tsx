@@ -20,6 +20,7 @@ import type { Battle } from '../../types/BattleType';
 import type { Person } from '../../types/PersonType';
 import { useBattleById } from '../../hooks/useBattleById';
 import { usePersons } from '../../hooks/usePersons';
+import { updateBattle } from "../../services/battleServices";
 
 const BattleDetails = () => {
     const { id } = useParams<{ id: string }>();
@@ -42,10 +43,14 @@ const BattleDetails = () => {
         setIsSaving(true);
         setErrorMessage(null);
         try {
-            // Успех: обновляем кэш и закрываем диалог
-            await queryClient.invalidateQueries({ queryKey: ['battle', id] });
-            await queryClient.invalidateQueries({ queryKey: ['battles'] });
-            setOpen(false);
+            const updatedBattle = await updateBattle(Number(id), formData)
+            await queryClient.setQueryData(['battle', Number(id)], updatedBattle)
+            await queryClient.setQueryData(['battles'], (old: Battle[] | undefined) => {
+                if (!old) return old
+                return old.map(p => p.id === Number(id) ? updatedBattle : p)
+            })
+
+            setOpen(false)
         } catch (error: any) {
             setErrorMessage(error.message || 'Не удалось сохранить данные');
         } finally {

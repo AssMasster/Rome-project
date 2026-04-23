@@ -1,6 +1,6 @@
 import { Box, Button, Card, CardContent, CardMedia, Typography } from '@mui/material';
 import { Link } from 'react-router';
-import Caesar from '../assets/GaiusJuliusCaesar.jpg'
+import Caesar from '../../assets/GaiusJuliusCaesar.jpg'
 
 import type { Person } from '../../types/index';
 import { usePersons } from '../../hooks/usePersons';

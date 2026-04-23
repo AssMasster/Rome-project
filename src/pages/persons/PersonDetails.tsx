@@ -8,7 +8,7 @@ import {
 } from "@mui/material";
 import { useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
-import Caesar from '../assets/GaiusJuliusCaesar.jpg';
+import Caesar from '../../assets/GaiusJuliusCaesar.jpg';
 import { useEffect, useState } from "react";
 import { Close } from "@mui/icons-material";
 
@@ -16,6 +16,7 @@ import type { Person } from '../../types/index';
 import type { Battle } from '../../types/index';
 import { usePersonById } from '../../hooks/usePersonById';
 import { useBattles } from '../../hooks/useBattles';
+import { updatePerson } from "../../services/personsServices";
 
 const PersonDetails = () => {
     const { id } = useParams<{ id: string }>();
@@ -41,9 +42,13 @@ const PersonDetails = () => {
         setIsSaving(true);
         setErrorMessage(null);
         try {
-            await queryClient.invalidateQueries({ queryKey: ['person', id] });
-            await queryClient.invalidateQueries({ queryKey: ['persons'] });
-            setOpen(false);
+            const updatedPerson = await updatePerson(Number(id), formData);
+            await queryClient.setQueryData(['person', Number(id)], updatedPerson)
+            await queryClient.setQueryData(['persons'], (old: Person[] | undefined) => {
+                if (!old) return old
+                return old.map(p => p.id === Number(id) ? updatedPerson : p)
+            })
+            setOpen(false)
         } catch (error: any) {
             setErrorMessage(error.message || 'Не удалось сохранить данные');
         } finally {
