@@ -6,7 +6,6 @@ import {
     FormControl,
     InputLabel
 } from "@mui/material";
-import { useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
 import Caesar from '../../assets/GaiusJuliusCaesar.jpg';
 import { useEffect, useState } from "react";
@@ -16,7 +15,6 @@ import type { Person } from '../../types/index';
 import type { Battle } from '../../types/index';
 import { usePersonById } from '../../hooks/usePersonById';
 import { useBattles } from '../../hooks/useBattles';
-import { updatePerson } from "../../services/personsServices";
 import { useUpdatePerson } from "../../hooks/useUpdatePerson";
 
 const PersonDetails = () => {
@@ -30,9 +28,7 @@ const PersonDetails = () => {
 
     const [open, setOpen] = useState(false);
     const [formData, setFormData] = useState<Person>(person);
-    const [isSaving, setIsSaving] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
-    const queryClient = useQueryClient();
 
     // Синхронизация формы с актуальными данными персонажа
     useEffect(() => {
@@ -40,7 +36,7 @@ const PersonDetails = () => {
     }, [person]);
 
     const {mutate: updatePerson, isPending} = useUpdatePerson()
-    const handleSave = async () => {
+    const handleSave = () => {
         setErrorMessage(null);
         try {
             updatePerson(formData)
@@ -51,7 +47,7 @@ const PersonDetails = () => {
     };
 
     const handleClose = () => {
-        if (!isSaving) setOpen(false);
+        if (!isPending) setOpen(false);
     };
 
     return (

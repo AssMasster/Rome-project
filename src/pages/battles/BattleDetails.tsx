@@ -1,16 +1,13 @@
 import {
     Button, Card, CardMedia, Container, Typography, Box,
     Dialog, DialogTitle, DialogContent, DialogActions,
-    TextField, Select, MenuItem, Snackbar, Alert,
+    TextField, Snackbar, Alert,
     IconButton,
-    FormControl,
-    InputLabel,
     Autocomplete,
     useTheme,
     Stack,
     Chip
 } from "@mui/material";
-import { useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router";
 import Caesar from '../../assets/GaiusJuliusCaesar.jpg';
 import { useEffect, useState } from "react";
@@ -29,7 +26,6 @@ const BattleDetails = () => {
 
     const [open, setOpen] = useState(false);
     const [formData, setFormData] = useState<Battle>(battle);
-    const [isSaving, setIsSaving] = useState(false);
     const [errorMessage, setErrorMessage] = useState<string | null>(null);
     const theme = useTheme()
 
@@ -39,7 +35,7 @@ const BattleDetails = () => {
     }, [battle]);
 
     const {mutate: updateBattle, isPending} = useUpdateBattle()
-    const handleSave = async () => {
+    const handleSave = () => {
         setErrorMessage(null);
         try {
             updateBattle(formData)
@@ -50,7 +46,7 @@ const BattleDetails = () => {
     };
 
     const handleClose = () => {
-        if (!isSaving) setOpen(false);
+        if (!isPending) setOpen(false);
     };
 
     return (
