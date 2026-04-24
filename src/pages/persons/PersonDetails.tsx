@@ -35,7 +35,7 @@ const PersonDetails = () => {
         setFormData(person);
     }, [person]);
 
-    const {mutate: updatePerson, isPending} = useUpdatePerson()
+    const { mutate: updatePerson, isPending } = useUpdatePerson()
     const handleSave = () => {
         setErrorMessage(null);
         try {
@@ -52,7 +52,11 @@ const PersonDetails = () => {
 
     return (
         <Container maxWidth="lg" sx={{ py: 4 }}>
-            <Button component={Link} to="/another" sx={{ mb: 2 }}>← Назад к списку</Button>
+            <Box sx={{display: 'flex', justifyContent: 'space-between'}}>
+                <Button component={Link} to="/another" sx={{ mb: 2 }}>← Назад к списку</Button>
+                <Button variant="outlined" onClick={() => setOpen(true)} sx={{height: '40px'}}>Редактировать</Button>
+            </Box>
+
 
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                 {/* Блок с изображением */}
@@ -69,9 +73,9 @@ const PersonDetails = () => {
 
                 {/* Блок с текстом */}
                 <Box sx={{ flex: 1, minWidth: 250 }}>
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', textAlign: 'center' }}>
                         <Typography variant="h3" gutterBottom>{person.name}</Typography>
-                        <Button variant="outlined" onClick={() => setOpen(true)}>Редактировать</Button>
+
                     </Box>
                     <Typography variant="subtitle1" gutterBottom>Годы жизни: {person.years}</Typography>
                     <Typography
