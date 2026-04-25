@@ -34,15 +34,17 @@ const BattleDetails = () => {
         setFormData(battle);
     }, [battle]);
 
-    const {mutate: updateBattle, isPending} = useUpdateBattle()
+    const { mutate: updateBattle, isPending, error, isError } = useUpdateBattle()
+    useEffect(() => {
+        if (isError && error) {
+            setErrorMessage(error.message || 'Не удалось сохранить данные')
+        }
+    })
     const handleSave = () => {
         setErrorMessage(null);
-        try {
-            updateBattle(formData)
-            setOpen(false)
-        } catch (error: any) {
-            setErrorMessage(error.message || 'Не удалось сохранить данные');
-        }
+        updateBattle(formData)
+        setOpen(false)
+
     };
 
     const handleClose = () => {

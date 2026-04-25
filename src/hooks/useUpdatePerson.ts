@@ -14,6 +14,9 @@ export const useUpdatePerson = () => {
                 if (!old) return old
                 return old.map((p) => (p.id === updatedPerson.id ? updatedPerson : p))
             })
+        },
+        onError:(error: Error) => {
+            console.error('Ошибка при обновлении персонажа:', error.message)
         }
     })
 }

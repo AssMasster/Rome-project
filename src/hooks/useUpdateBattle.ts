@@ -14,6 +14,9 @@ export const useUpdateBattle = () => {
                 if (!old) return old
                 return old.map((b) => (b.id === updatedBattle.id ? updatedBattle : b))
             })
+        },
+        onError:(error: Error) => {
+            console.error('Ошибка при обновлении персонажа:', error.message)
         }
     })
 }

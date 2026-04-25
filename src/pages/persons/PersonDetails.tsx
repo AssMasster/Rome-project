@@ -35,15 +35,17 @@ const PersonDetails = () => {
         setFormData(person);
     }, [person]);
 
-    const { mutate: updatePerson, isPending } = useUpdatePerson()
+    const { mutate: updatePerson, isPending, error, isError } = useUpdatePerson()
+    useEffect(() => {
+        if (isError && error) {
+            setErrorMessage(error.message || 'Не удалось сохранить данные')
+        }
+    })
     const handleSave = () => {
         setErrorMessage(null);
-        try {
-            updatePerson(formData)
-            setOpen(false)
-        } catch (error: any) {
-            setErrorMessage(error.message || 'Не удалось сохранить данные');
-        }
+        updatePerson(formData)
+        setOpen(false)
+
     };
 
     const handleClose = () => {
@@ -52,9 +54,9 @@ const PersonDetails = () => {
 
     return (
         <Container maxWidth="lg" sx={{ py: 4 }}>
-            <Box sx={{display: 'flex', justifyContent: 'space-between'}}>
+            <Box sx={{ display: 'flex', justifyContent: 'space-between' }}>
                 <Button component={Link} to="/another" sx={{ mb: 2 }}>← Назад к списку</Button>
-                <Button variant="outlined" onClick={() => setOpen(true)} sx={{height: '40px'}}>Редактировать</Button>
+                <Button variant="outlined" onClick={() => setOpen(true)} sx={{ height: '40px' }}>Редактировать</Button>
             </Box>
 
 
