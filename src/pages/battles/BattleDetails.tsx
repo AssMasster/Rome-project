@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import { Close } from "@mui/icons-material";
 
 import type { Battle } from '../../types/BattleType';
-import type { Person } from '../../types/PersonType';
+import type { Person } from '../../types/index';
 import { useBattleById } from '../../hooks/useBattleById';
 import { usePersons } from '../../hooks/usePersons';
 import { useUpdateBattle } from "../../hooks/useUpdateBattle";
@@ -96,7 +96,7 @@ const BattleDetails = () => {
                             <Box sx={{ mt: 2 }}>
                                 <Typography variant="h5" gutterBottom>Участники:</Typography>
                                 <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1}>
-                                    {battle.participants.map((p: Person) => (
+                                    {battle.participants.map((p: Pick<Person, 'id' | 'name'>) => (
                                         <Chip
                                             key={p.id}
                                             label={p.name}
