@@ -1,8 +1,4 @@
-export interface Person {
-    id: number;
-    name: string;
-    years: string;
-    politicalSide: string;
-    description: string;
-    image?: string;
-}
+import { type Person, type UpdatePerson } from './schemas';
+
+// Экспортируем типы для обратной совместимости
+export type { Person, UpdatePerson };

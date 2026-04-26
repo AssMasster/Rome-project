@@ -1,10 +1,4 @@
-import type { Person } from "./PersonType";
+import { type Battle, type UpdateBattle } from './schemas';
 
-export interface Battle {
-    id: number;
-    name: string;
-    years: string;
-    description: string;
-    participants: Array<Person>;
-    image?: string;
-}
+// Экспортируем типы для обратной совместимости
+export type { Battle, UpdateBattle };
