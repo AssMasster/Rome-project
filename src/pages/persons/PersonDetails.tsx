@@ -43,7 +43,7 @@ const PersonDetails = () => {
     })
     const handleSave = () => {
         setErrorMessage(null);
-        updatePerson(formData)
+        updatePerson({ id: formData.id, data: formData });
         setOpen(false)
 
     };

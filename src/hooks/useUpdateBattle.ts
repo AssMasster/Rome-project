@@ -1,12 +1,16 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { updateBattle as updateBattleService } from "../services/battleServices"
-import type { Battle } from "../types"
+import { UpdateBattleSchema } from "../types/schemas";
+import type { Battle, UpdateBattle } from "../types";
 
 export const useUpdateBattle = () => {
     const queryClient = useQueryClient()
 
     return useMutation({
-        mutationFn: (battle: Battle) => updateBattleService(battle.id, battle),
+        mutationFn: async ({id, data}: {id: number; data: UpdateBattle}) => {
+            const validatedData = UpdateBattleSchema.parse(data)
+            return updateBattleService(id, validatedData)
+        },
         onSuccess: (updatedBattle) => {
             queryClient.setQueryData(['battle', updatedBattle.id], updatedBattle)
 

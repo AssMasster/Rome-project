@@ -13,7 +13,7 @@ import Caesar from '../../assets/GaiusJuliusCaesar.jpg';
 import { useEffect, useState } from "react";
 import { Close } from "@mui/icons-material";
 
-import type { Battle } from '../../types/BattleType';
+import type { Battle } from '../../types/index';
 import type { Person } from '../../types/index';
 import { useBattleById } from '../../hooks/useBattleById';
 import { usePersons } from '../../hooks/usePersons';
@@ -42,7 +42,7 @@ const BattleDetails = () => {
     })
     const handleSave = () => {
         setErrorMessage(null);
-        updateBattle(formData)
+        updateBattle({ id: formData.id, data: formData });
         setOpen(false)
 
     };
